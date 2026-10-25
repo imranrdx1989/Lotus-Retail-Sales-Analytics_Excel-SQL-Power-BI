@@ -77,7 +77,7 @@ Key activities included:
 
 **Outcome:** A structured MySQL database designed to support retail reporting and analysis.
 
-[View SQL Schema Documentation](README.md)
+[View SQL Schema Documentation](lotus-retail-analytics/02_sql_schema/README.md)
 
 ### 3. Business Analysis - SQL
 

@@ -1,0 +1,16 @@
+category,subcategory,total_orders,units_sold,total_revenue,gross_profit,margin_pct,avg_discount_pct
+Electronics,"TVs & Screens",30,59,706190.00,87890.00,12.45,9.00
+Electronics,Laptops,30,52,608055.00,79655.00,13.10,7.00
+Electronics,"Mobile Phones",36,62,590530.00,84130.00,14.25,5.54
+Electronics,Gaming,19,34,407415.00,58715.00,14.41,7.37
+Electronics,"Audio & Wearables",52,92,348875.00,38175.00,10.94,9.81
+Clothing,Outerwear,268,553,264522.00,123232.00,46.59,8.25
+Clothing,Footwear,265,510,243660.00,113260.00,46.48,8.33
+Clothing,"Women Wear",411,860,210915.00,101135.00,47.95,7.43
+Electronics,Tablets,12,20,178405.00,20705.00,11.61,7.50
+Electronics,Printers,15,27,142000.00,23500.00,16.55,6.00
+Clothing,Bottoms,326,661,141206.00,67386.00,47.72,8.34
+Clothing,Tops,337,680,97780.00,48470.00,49.57,7.51
+Electronics,"Accessories & Storage",27,42,36245.00,6045.00,16.68,8.75
+Electronics,Networking,16,34,22090.00,1690.00,7.65,6.56
+Clothing,Accessories,59,107,15316.00,7556.00,49.33,8.75

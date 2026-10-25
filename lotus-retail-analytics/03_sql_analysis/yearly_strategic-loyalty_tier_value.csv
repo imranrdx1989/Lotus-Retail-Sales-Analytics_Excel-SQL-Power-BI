@@ -1,0 +1,5 @@
+loyalty_tier,customers,total_orders,total_revenue,revenue_per_customer,orders_per_customer,avg_order_value
+Gold,439,1591,6122068.00,13945.49,3.62,3847.94
+Silver,887,3027,11876825.00,13389.88,3.41,3923.63
+Bronze,1539,5355,19912817.00,12938.80,3.48,3718.55
+Platinum,135,469,1741816.00,12902.34,3.47,3713.89

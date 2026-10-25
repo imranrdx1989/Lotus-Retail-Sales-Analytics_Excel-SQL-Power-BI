@@ -1,0 +1,21 @@
+product_id,product_name,category,brand,total_orders,total_units_sold,total_revenue,gross_profit,revenue_rank
+ELC0311,"iPhone 14 128GB",Electronics,Apple,6,13,222270.00,28570.00,1
+ELC0322,"Dell Inspiron 15 3000",Electronics,Dell,9,15,209345.00,30845.00,2
+ELC0317,"LG 50 OLED TV 4K",Electronics,LG,7,15,209085.00,18585.00,3
+ELC0316,"Samsung 55 Smart TV 4K",Electronics,Samsung,9,17,207240.00,27040.00,4
+ELC0319,"TCL 65 Smart TV 4K",Electronics,TCL,6,17,199470.00,32870.00,5
+ELC0321,"Lenovo IdeaPad 3 15",Electronics,Lenovo,10,17,177670.00,29770.00,6
+ELC0320,"HP Laptop 15",Electronics,HP,7,15,168960.00,11460.00,7
+ELC0345,"Xbox Series S",Electronics,Microsoft,9,16,155040.00,25440.00,8
+ELC0344,"Nintendo Switch OLED",Electronics,Nintendo,5,11,138600.00,23100.00,9
+ELC0312,"iPhone 13 128GB",Electronics,Apple,5,9,124500.00,16500.00,10
+ELC0343,"Sony PS5 Console",Electronics,Sony,5,7,113775.00,10175.00,11
+ELC0325,"Apple iPad 10th Gen",Electronics,Apple,5,8,108045.00,13645.00,12
+ELC0309,"Samsung Galaxy A54",Electronics,Samsung,9,13,107690.00,15390.00,13
+ELC0334,"Apple Watch Series 9",Electronics,Apple,8,8,92800.00,10400.00,14
+ELC0318,"Sony Bravia 43 4K TV",Electronics,Sony,8,10,90395.00,9395.00,15
+ELC0341,"Epson EcoTank L3250",Electronics,Epson,10,15,84370.00,13870.00,16
+ELC0327,"Sony WH-1000XM4",Electronics,Sony,8,14,64750.00,8750.00,17
+ELC0342,"Canon PIXMA G3420",Electronics,Canon,5,12,57630.00,9630.00,18
+ELC0310,"Samsung Galaxy A34",Electronics,Samsung,7,9,56550.00,9750.00,19
+ELC0330,"Apple AirPods Pro 2nd Gen",Electronics,Apple,3,9,53900.00,3500.00,20

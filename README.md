@@ -77,7 +77,7 @@ Key activities included:
 
 **Outcome:** A structured MySQL database designed to support retail reporting and analysis.
 
-[View SQL Schema Documentation](C:\Users\dell\OneDrive - University of East Anglia\Data Analysis_Itonline\Reqruitment Support-ITOL\DA Project\Lotus Retail Sales Analytics_Excel, SQL & Power BI\lotus-retail-analytics\02_sql_schema/README.md)
+[View SQL Schema Documentation](https://github.com/imranrdx1989/Lotus-Retail-Sales-Analytics_Excel-SQL-Power-BI/blob/main/lotus-retail-analytics/03_sql_analysis/02_sql_schema/README.md)
 
 ### 3. Business Analysis - SQL
 

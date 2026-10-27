@@ -7,6 +7,7 @@ This stage of the Lotus Retail Analytics project focuses on analyzing retail sal
 Following data cleaning and validation in Excel Power Query and database implementation in MySQL, SQL was used to calculate key performance indicators (KPIs), investigate sales trends, and prepare business insights for Power BI reporting.
 
 The dataset covers retail transactions from 2022 to 2024.
+All monetary values are expressed in **Egyptian Pounds (EGP)**.
 
 **Database:** `lotus_retail`
 

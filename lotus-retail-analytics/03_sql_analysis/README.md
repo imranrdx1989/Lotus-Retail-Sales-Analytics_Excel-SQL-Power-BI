@@ -300,7 +300,79 @@ ORDER BY total_revenue DESC;
 
 **Results**
 
-Add the top-performing products and their actual metrics after executing the query. Report revenue, cost, and calculated profit in EGP.
+The following products ranked among the highest-revenue products in the supplied query results. All monetary values are expressed in Egyptian Pounds (EGP).
+
+Product
+
+Brand
+
+Units Sold
+
+Revenue (EGP)
+
+Cost (EGP)
+
+Calculated Profit (EGP)
+
+HP Laptop 15
+
+HP
+
+32
+
+393,360.00
+
+336,000.00
+
+57,360.00
+
+Apple iPad 10th Gen
+
+Apple
+
+24
+
+324,135.00
+
+283,200.00
+
+40,935.00
+
+Dell Inspiron 15 3000
+
+Dell
+
+22
+
+319,605.00
+
+261,800.00
+
+57,805.00
+
+LG 50 OLED TV 4K
+
+LG
+
+20
+
+296,535.00
+
+254,000.00
+
+42,535.00
+
+Apple Watch Series 9
+
+Apple
+
+24
+
+295,040.00
+
+247,200.00
+
+47,840.00
 
 **Business Insight**
 

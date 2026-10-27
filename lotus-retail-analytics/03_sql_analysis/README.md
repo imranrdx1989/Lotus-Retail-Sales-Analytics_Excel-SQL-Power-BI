@@ -1,0 +1,431 @@
+# Lotus Retail Analytics | SQL Business Analysis
+
+## 1. Overview
+
+This stage of the Lotus Retail Analytics project focuses on analyzing retail sales data using SQL in MySQL Workbench.
+
+Following data cleaning and validation in Excel Power Query and database implementation in MySQL, SQL was used to calculate key performance indicators (KPIs), investigate sales trends, and prepare business insights for Power BI reporting.
+
+The dataset covers retail transactions from 2022 to 2024.
+
+**Database:** `lotus_retail`
+
+## 2. Business Objectives
+
+The analysis aims to answer the following business questions:
+
+- How did revenue and order volume change between 2022 and 2024?
+- What were the total costs, calculated profit, and profit margin?
+- What was the average order value?
+- Which products and stores generated the highest revenue and calculated profit?
+- What customer purchasing patterns can be identified?
+- What patterns appear in returns and refunds?
+
+## 3. Tools and Technologies
+
+- MySQL
+- MySQL Workbench
+- SQL
+
+## 4. Database Tables Used
+
+| Table | Description |
+|---|---|
+| `fact_orders_combined` | Order-level transactions, dates, customers, stores, employees, revenue, and cost |
+| `fact_order_details` | Product-level transaction details, quantities, prices, discounts, revenue, and costs |
+| `fact_returns` | Return records, return dates, reasons, refund amounts, and refund methods |
+| `dim_customers` | Customer attributes |
+| `dim_date` | Calendar attributes |
+| `dim_employees` | Employee attributes |
+| `dim_products` | Product attributes |
+| `dim_stores` | Store attributes |
+
+## 5. SQL Analysis
+
+### 5.1 Overall Sales Performance
+
+**Business Question:** What were the total revenue, costs, calculated profit, and profit margin across 2022–2024?
+
+**SQL Query**
+
+```sql
+USE lotus_retail;
+
+SELECT
+    COUNT(DISTINCT order_id) AS total_orders,
+    SUM(total_revenue) AS total_revenue,
+    SUM(total_cost) AS total_cost,
+    SUM(total_revenue) - SUM(total_cost) AS calculated_profit,
+    ROUND(
+        (SUM(total_revenue) - SUM(total_cost))
+        / NULLIF(SUM(total_revenue), 0) * 100,
+        2
+    ) AS profit_margin_pct
+FROM fact_orders_combined;
+```
+
+**Results**
+
+| KPI | Result |
+|---|---:|
+| Total Orders | 12,000 |
+| Total Revenue | 45,351,907.00 |
+| Total Cost | 35,648,150.00 |
+| Calculated Profit Before Returns | 9,703,757.00 |
+| Profit Margin Before Returns | 21.40% |
+
+**Business Insight**
+
+The business generated 45.35 million in revenue and 9.70 million in calculated profit before returns over the three-year period. The calculated profit margin before returns was 21.40%.
+
+*Note: The dataset currency has not been confirmed. Profit is calculated as revenue minus cost, based on the available fields.*
+
+### 5.2 Annual Sales Performance
+
+**Business Question:** How did revenue, order volume, and calculated profit change each year?
+
+**SQL Query**
+
+```sql
+SELECT
+    YEAR(order_date) AS sales_year,
+    COUNT(DISTINCT order_id) AS total_orders,
+    SUM(total_revenue) AS total_revenue,
+    SUM(total_cost) AS total_cost,
+    SUM(total_revenue) - SUM(total_cost)
+        AS calculated_profit,
+    ROUND(
+        (SUM(total_revenue) - SUM(total_cost))
+        / NULLIF(SUM(total_revenue), 0) * 100,
+        2
+    ) AS profit_margin_pct
+FROM fact_orders_combined
+GROUP BY YEAR(order_date)
+ORDER BY sales_year;
+```
+
+**Results**
+
+| Year | Orders | Revenue |
+|---|---:|---:|
+| 2022 | 3,955 | 15,254,032.00 |
+| 2023 | 3,987 | 14,516,634.00 |
+| 2024 | 4,058 | 15,581,241.00 |
+| **Total** | **12,000** | **45,351,907.00** |
+
+**Business Insight**
+
+- 2024 recorded the highest annual revenue.
+- Order volume increased in each year, from 3,955 in 2022 to 4,058 in 2024.
+- Revenue declined in 2023 before recovering in 2024.
+- Further analysis of average order value, product mix, and store performance could help explain the changes in revenue.
+
+Annual calculated profit and margin can also be compared using the query output.
+
+### 5.3 Average Order Value (AOV)
+
+**Business Question:** How much revenue did the business generate per order on average?
+
+**SQL Query**
+
+```sql
+SELECT
+    ROUND(
+        SUM(total_revenue)
+        / NULLIF(COUNT(DISTINCT order_id), 0),
+        2
+    ) AS average_order_value
+FROM fact_orders_combined;
+```
+
+**Result**
+
+| KPI | Result |
+|---|---:|
+| Average Order Value | 3,779.33 |
+
+**Business Insight**
+
+The average order generated 3,779.33 in revenue. Comparing AOV across years, stores, and customer segments could help identify opportunities to increase the value of customer purchases.
+
+### 5.4 Year-over-Year Revenue Growth
+
+**Business Question:** What was the percentage change in revenue compared with the previous year?
+
+**SQL Query**
+
+```sql
+WITH annual_sales AS (
+    SELECT
+        YEAR(order_date) AS sales_year,
+        SUM(total_revenue) AS total_revenue
+    FROM fact_orders_combined
+    GROUP BY YEAR(order_date)
+),
+sales_with_previous_year AS (
+    SELECT
+        sales_year,
+        total_revenue,
+        LAG(total_revenue) OVER (
+            ORDER BY sales_year
+        ) AS previous_year_revenue
+    FROM annual_sales
+)
+SELECT
+    sales_year,
+    total_revenue,
+    previous_year_revenue,
+    ROUND(
+        (total_revenue - previous_year_revenue)
+        / NULLIF(previous_year_revenue, 0) * 100,
+        2
+    ) AS revenue_growth_pct
+FROM sales_with_previous_year
+ORDER BY sales_year;
+```
+
+**Results**
+
+| Year | Revenue | Revenue Growth |
+|---|---:|---:|
+| 2022 | 15,254,032.00 | N/A |
+| 2023 | 14,516,634.00 | -4.83% |
+| 2024 | 15,581,241.00 | +7.33% |
+
+**Business Insight**
+
+Revenue declined by approximately 4.83% in 2023 before increasing by approximately 7.33% in 2024. Investigating product, store, and customer performance could help explain the change in sales.
+
+### 5.5 Store Performance
+
+**Business Question:** Which stores generated the highest revenue and calculated profit?
+
+**SQL Query**
+
+```sql
+SELECT
+    s.store_id,
+    s.store_name,
+    s.governorate,
+    SUM(o.total_revenue) AS total_revenue,
+    SUM(o.total_cost) AS total_cost,
+    SUM(o.total_revenue) - SUM(o.total_cost)
+        AS calculated_profit,
+    COUNT(DISTINCT o.order_id) AS total_orders
+FROM fact_orders_combined o
+JOIN dim_stores s
+    ON o.store_id = s.store_id
+GROUP BY
+    s.store_id,
+    s.store_name,
+    s.governorate
+ORDER BY total_revenue DESC;
+```
+
+**Results**
+
+Add the leading stores and their actual revenue, calculated profit, and order counts after executing the query.
+
+**Business Insight**
+
+Comparing revenue, calculated profit, and order volume helps distinguish stores with high sales from those generating stronger financial returns. Revenue alone does not determine which store performs best overall.
+
+### 5.6 Product Performance
+
+**Business Question:** Which products contributed most to revenue, units sold, and calculated profit?
+
+**SQL Query**
+
+```sql
+SELECT
+    p.product_id,
+    p.product_name,
+    SUM(d.quantity) AS units_sold,
+    SUM(d.line_total_revenue) AS total_revenue,
+    SUM(d.line_total_cost) AS total_cost,
+    SUM(d.line_total_revenue)
+        - SUM(d.line_total_cost) AS calculated_profit
+FROM fact_order_details d
+JOIN dim_products p
+    ON d.product_id = p.product_id
+GROUP BY
+    p.product_id,
+    p.product_name
+ORDER BY total_revenue DESC;
+```
+
+**Results**
+
+Add the top-performing products and their actual metrics after executing the query.
+
+**Business Insight**
+
+Comparing units sold, revenue, and calculated profit can help identify popular products and products that contribute most to financial performance. Products with high sales but comparatively low profit may warrant further review of discounts, pricing, or costs.
+
+*Check that `product_name`, `line_total_revenue`, and `line_total_cost` match the actual column names in your database.*
+
+### 5.7 Customer Analysis
+
+**Business Question:** Which customers generated the highest order revenue, and how frequently did they purchase?
+
+**SQL Query**
+
+```sql
+SELECT
+    c.customer_id,
+    SUM(o.total_revenue) AS total_revenue,
+    COUNT(DISTINCT o.order_id) AS total_orders,
+    ROUND(
+        SUM(o.total_revenue)
+        / NULLIF(COUNT(DISTINCT o.order_id), 0),
+        2
+    ) AS average_order_value
+FROM fact_orders_combined o
+JOIN dim_customers c
+    ON o.customer_id = c.customer_id
+GROUP BY c.customer_id
+ORDER BY total_revenue DESC
+LIMIT 10;
+```
+
+**Results**
+
+Add the top 10 customers and their actual metrics after executing the query.
+
+**Business Insight**
+
+Customer-level revenue and order frequency can help identify high-value customers and potential opportunities for retention and loyalty initiatives. Revenue ranking does not necessarily indicate customer profitability.
+
+### 5.8 Returns and Refund Analysis
+
+**Business Question:** How many returns were recorded, and what was the total refund amount?
+
+**SQL Query**
+
+```sql
+SELECT
+    COUNT(*) AS return_records,
+    COUNT(DISTINCT return_id) AS unique_returns,
+    SUM(return_amount) AS total_refund_amount
+FROM fact_returns;
+```
+
+**Results**
+
+Add the actual return count, unique return count, and refund amount from MySQL Workbench.
+
+**Business Insight**
+
+The total refund amount indicates the value of recorded refunds. Return counts and refund amounts should be examined together to understand the scale and financial impact of returns.
+
+#### Return Reasons
+
+**Business Question:** Which return reasons were recorded most frequently?
+
+```sql
+SELECT
+    return_reason,
+    COUNT(*) AS return_count,
+    SUM(return_amount) AS total_refund_amount
+FROM fact_returns
+GROUP BY return_reason
+ORDER BY return_count DESC;
+```
+
+#### Refund Methods
+
+**Business Question:** Which refund methods were used most frequently, and which accounted for the highest refund amounts?
+
+```sql
+SELECT
+    refund_method,
+    COUNT(*) AS return_count,
+    SUM(return_amount) AS total_refund_amount
+FROM fact_returns
+GROUP BY refund_method
+ORDER BY total_refund_amount DESC;
+```
+
+**Business Insight**
+
+Return reasons may reveal opportunities to improve product quality, descriptions, fulfillment, or customer experience. Refund-method counts and refund amounts measure different things and should be interpreted separately.
+
+### 5.9 Data Validation
+
+**Business Question:** Are order IDs populated and unique in the combined orders table?
+
+**SQL Query**
+
+```sql
+SELECT
+    COUNT(*) AS row_count,
+    COUNT(order_id) AS non_null_order_ids,
+    COUNT(DISTINCT order_id) AS unique_order_ids
+FROM fact_orders_combined;
+```
+
+**Results**
+
+| Validation Metric | Result |
+|---|---:|
+| Total Rows | 12,000 |
+| Non-null Order IDs | 12,000 |
+| Distinct Order IDs | 12,000 |
+
+**Business Insight**
+
+The results show that all 12,000 rows have a non-null order ID and that the order IDs are distinct. This supports using `order_id` to identify individual orders in the combined orders table.
+
+However, this check does not establish that all other columns are complete or that every relationship across the database is valid.
+
+## 6. Key Findings
+
+Based on the verified overall and annual results:
+
+- **Total revenue:** 45,351,907.00 across 2022–2024.
+- **Total orders:** 12,000.
+- **Calculated profit before returns:** 9,703,757.00.
+- **Profit margin before returns:** 21.40%.
+- **Average order value:** 3,779.33.
+- **Highest-revenue year:** 2024, with revenue of 15,581,241.00.
+- **Revenue trend:** Revenue declined in 2023 and recovered in 2024.
+- **Order trend:** Order volume increased in each of the three years.
+
+These results provide an initial view of retail performance. Product, store, customer, and returns findings should be added after their respective queries have been executed and validated.
+
+## 7. Business Recommendations
+
+Based on the initial findings, the following areas warrant further investigation:
+
+1. **Investigate revenue changes:** Examine what drove the revenue decline in 2023 and recovery in 2024.
+2. **Monitor profitability:** Evaluate calculated profit and margin alongside revenue when reviewing pricing and discounts.
+3. **Compare store performance:** Investigate differences in store revenue, calculated profit, and order volume.
+4. **Review product performance:** Compare product sales, units sold, discounts, and calculated profit.
+5. **Understand returns:** Examine return reasons and refund amounts to identify potential improvements in product quality and customer experience.
+6. **Maintain data quality:** Continue checking missing identifiers, duplicate records, date formats, and table relationships.
+
+These are preliminary recommendations and should be refined using the detailed analysis results.
+
+## 8. Limitations
+
+- The dataset currency has not been confirmed.
+- Calculated profit is based on revenue minus cost and is measured before returns and refunds.
+- Product, store, and customer rankings must be based on actual query outputs.
+- Return analysis depends on the completeness and accuracy of return records.
+- Joining order-level totals to multiple order-detail rows can inflate results unless the data is aggregated at the appropriate level.
+- Findings depend on the accuracy and business meaning of the source fields.
+
+## 9. Conclusion
+
+SQL analysis was used to evaluate Lotus Retail's sales performance across 2022–2024 through revenue, costs, calculated profit, order volume, average order value, and annual growth.
+
+The initial results show that revenue recovered in 2024 after declining in 2023, while order volume increased throughout the period. These findings provide a foundation for further analysis of products, stores, customers, and returns.
+
+The validated outputs from this stage can inform Power BI dashboards and support evidence-based business recommendations.
+
+## 10. Related Project Stages
+
+- [Main Project Overview](../README.md)
+- [Excel Power Query - Data Cleaning and Validation](../01_excel_power_query/README.md)
+- [MySQL - Database Schema and Relationships](../02_sql_schema/README.md)
+- [Power BI - Dashboard and Insights](../04_power_bi/README.md)

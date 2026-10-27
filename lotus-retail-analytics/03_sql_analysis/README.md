@@ -205,7 +205,7 @@ Investigating product, store, customer, and order-value trends could help identi
 
 ### 5.5 Store Performance
 
-**Business Question:** Which stores generated the highest revenue and calculated profit?
+**Business Question:** Which stores generated the highest revenue and calculated profit, and how does performance vary by location, store size, and store type?
 
 **SQL Query**
 
@@ -213,7 +213,12 @@ Investigating product, store, customer, and order-value trends could help identi
 SELECT
     s.store_id,
     s.store_name,
-    s.governorate,
+    s.city,
+    s.district,
+    s.region,
+    s.opening_year,
+    s.size_sqm,
+    s.store_type,
     SUM(o.total_revenue) AS total_revenue,
     SUM(o.total_cost) AS total_cost,
     SUM(o.total_revenue) - SUM(o.total_cost)
@@ -225,19 +230,49 @@ JOIN dim_stores s
 GROUP BY
     s.store_id,
     s.store_name,
-    s.governorate
+    s.city,
+    s.district,
+    s.region,
+    s.opening_year,
+    s.size_sqm,
+    s.store_type
 ORDER BY total_revenue DESC;
 ```
 
 **Results**
 
-Add the leading stores and their actual revenue, calculated profit, and order counts after executing the query. Report monetary values in EGP.
+The query returned performance data for 15 stores. 
+All monetary values below are expressed in Egyptian Pounds (EGP).
+
+**Top 5 Stores by Revenue**
+
+| Store | Store Type | Revenue (EGP) | Calculated Profit (EGP) | Orders |
+|---|---|---:|---:|---:|
+| Lotus Cairo Festival City | Flagship | 6,070,974.00 | 1,355,794.00 | 1,676 |
+| Lotus City Stars | Flagship | 5,467,147.00 | 1,154,287.00 | 1,415 |
+| Lotus Mall of Egypt | Flagship | 5,169,056.00 | 1,116,676.00 | 1,580 |
+| Lotus Alexandria City Centre | Standard | 4,488,710.00 | 940,440.00 | 1,150 |
+| Lotus San Stefano | Standard | 3,843,902.00 | 812,522.00 | 951 |
+
+**Lowest 3 Stores by Revenue**
+
+| Store | Store Type | Revenue (EGP) | Calculated Profit (EGP) | Orders |
+|---|---|---:|---:|---:|
+| Lotus Sharm Plaza | Standard | 1,320,730.00 | 272,030.00 | 335 |
+| Lotus Aswan Plaza | Small | 1,773,858.00 | 382,978.00 | 461 |
+| Lotus Luxor Mall | Small | 1,055,343.00 | 241,903.00 | 334 |
 
 **Business Insight**
 
-Comparing revenue, calculated profit, and order volume helps distinguish stores with high sales from those generating stronger financial returns. Revenue alone does not determine which store performs best overall.
+- **Top-performing store:** Lotus Cairo Festival City ranked first, generating EGP 6.07 million in revenue, EGP 1.36 million in calculated profit, and 1,676 orders.
+- **Flagship store performance:** All three flagship stores occupied the top three revenue positions, suggesting that flagship locations are important contributors to overall sales. Further analysis is needed before attributing this result to store type alone.
+- **Geographical concentration:** The three highest-revenue stores are located in Greater Cairo, highlighting the importance of this region within the observed store results.
+- **Store-level differences:** Revenue and calculated profit varied considerably across the 15 locations. Differences in order volume, customer demand, store size, and local market conditions may warrant further investigation.
+- **Profitability comparison:** Revenue alone does not show the full picture. Comparing calculated profit and profit margin by store can help identify locations that generate stronger returns relative to sales.
 
-Store-level comparisons can also help identify locations that may benefit from operational improvements or further investigation into pricing, costs, and customer demand.
+Overall, Lotus Cairo Festival City was the strongest store by revenue, calculated profit, and order volume in the supplied results. Additional comparisons by store type, size, region, and profit margin could help explain differences in performance.
+
+*Note: Calculated profit is revenue minus cost and is measured before returns and refunds. These results describe observed performance and do not establish that store type, size, or location caused the differences.*
 
 ### 5.6 Product Performance
 

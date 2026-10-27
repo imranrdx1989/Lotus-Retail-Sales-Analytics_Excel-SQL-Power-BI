@@ -26,6 +26,7 @@ The analysis aims to answer the following business questions:
 - MySQL
 - MySQL Workbench
 - SQL
+- (View the complete, executable script for this query in /03_sql_analysis/annual_sales.sql)
 
 ## 4. Database Tables Used
 

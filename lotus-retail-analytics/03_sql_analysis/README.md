@@ -293,12 +293,13 @@ JOIN dim_products p
 GROUP BY
     p.product_id,
     p.product_name
-ORDER BY total_revenue DESC;
+ORDER BY total_revenue DESC
+limit 5;
 ```
 
 **Results**
 
-The following products ranked among the highest-revenue products in the supplied query results. All monetary values are expressed in Egyptian Pounds (EGP).
+The table below shows the top five products ranked by total revenue. All monetary values are expressed in Egyptian Pounds (EGP).
 
 | Product | Brand | Units Sold | Revenue (EGP) | Cost (EGP) | Calculated Profit (EGP) |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -505,7 +506,7 @@ However, this check does not establish that all other columns are complete or th
 
 ## 6. Key Findings
 
-Based on the verified overall and annual results:
+Based on the overall, annual, store, customer, and returns analysis:
 
 - **Total revenue:** EGP 45,351,907.00 across 2022–2024.
 - **Total orders:** 12,000.
@@ -514,45 +515,56 @@ Based on the verified overall and annual results:
 - **Profit margin before returns:** 21.40%.
 - **Average order value:** EGP 3,779.33.
 - **Highest-revenue year:** 2024, with revenue of EGP 15,581,241.00.
-- **Revenue trend:** Revenue declined in 2023 and recovered in 2024.
-- **Order trend:** Order volume increased in each of the three years.
+- **Revenue trend:** Revenue declined by 4.83% in 2023 and recovered by 7.33% in 2024.
+- **Order trend:** Order volume increased each year, from 3,955 in 2022 to 4,058 in 2024.
 - **Highest annual calculated profit:** 2024, at EGP 3,319,471.00.
 - **Highest annual profit margin:** 2023, at 21.96%.
+- **Store performance:** Lotus Cairo Festival City ranked first in revenue, calculated profit, and order volume, with EGP 6,070,974.00 in revenue and 1,676 orders. The three flagship stores occupied the top three positions by revenue.
+- **Customer performance:** Customer CUS00787 generated the highest revenue among the ten customers in the supplied results, at EGP 123,695.00. Customer CUS02600 had the highest average order value in that group, at EGP 36,930.00.
+- **Returns and refunds:** The dataset contained 1,056 return records and EGP 4,013,190.00 in recorded refunds.
+- **Return reasons:** Duplicate Order was the most frequent reason, with 197 returns and EGP 857,443.00 in refunds.
+- **Refund methods:** Credit Card refunds had the highest total amount, at EGP 816,640.00, while Fawry recorded the highest return count by refund method, at 186.
 
-These results provide an initial view of retail performance. Product, store, customer, and returns findings should be added after their respective queries have been executed and validated.
+These findings provide an overview of sales performance, store and customer contributions, and recorded returns. Product-level results should be incorporated once the complete product query output has been confirmed.
 
 ## 7. Business Recommendations
 
-Based on the initial findings, the following areas warrant further investigation:
+Based on the findings, the following actions warrant further investigation:
 
-1. **Investigate revenue changes:** Examine what drove the revenue decline in 2023 and recovery in 2024.
-2. **Monitor profitability:** Evaluate calculated profit and margin alongside revenue when reviewing pricing and discounts.
-3. **Compare store performance:** Investigate differences in store revenue, calculated profit, and order volume.
-4. **Review product performance:** Compare product sales, units sold, discounts, and calculated profit.
-5. **Understand returns:** Examine return reasons and refund amounts to identify potential improvements in product quality and customer experience.
-6. **Maintain data quality:** Continue checking missing identifiers, duplicate records, date formats, and table relationships.
-7. **Use consistent currency reporting:** Display monetary KPIs in EGP throughout SQL outputs and Power BI dashboards to maintain consistency.
+1. **Investigate annual revenue changes:** Examine the causes of the 2023 decline and 2024 recovery by product, store, category, and customer segment.
+2. **Monitor profitability:** Evaluate calculated profit and margin alongside revenue when reviewing pricing, discounts, and product costs.
+3. **Review store performance:** Investigate why Lotus Cairo Festival City and the other flagship stores lead in revenue. Compare store size, location, order volume, and profit margin before drawing conclusions about the reasons for their performance.
+4. **Improve order accuracy:** Investigate the 197 returns recorded as Duplicate Order and the 175 recorded as Wrong Item Delivered. Review ordering processes, picking, packing, and dispatch procedures.
+5. **Investigate product quality:** Review the 181 Defective Product returns and 158 Quality Issue returns to identify possible product or supplier issues.
+6. **Understand customer behaviour:** Compare high-revenue customers, frequent purchasers, and customers with high average order values to inform customer retention and loyalty initiatives.
+7. **Review refund operations:** Monitor refund amounts and counts by refund method to support operational oversight and customer service.
+8. **Maintain data quality:** Continue checking missing identifiers, duplicate records, date formats, and table relationships.
+9. **Use consistent currency reporting:** Display monetary KPIs in EGP throughout SQL outputs and Power BI dashboards.
 
-These are preliminary recommendations and should be refined using the detailed analysis results.
+These recommendations identify areas for investigation. Further analysis is needed before attributing performance differences to specific causes or implementing major business changes.
 
 ## 8. Limitations
 
 - All monetary values are expressed in Egyptian Pounds (EGP).
 - Calculated profit is based on revenue minus cost and is measured before returns and refunds.
 - Calculated profit should not be interpreted as net profit because the dataset may not include all operating expenses or financial adjustments.
-- Product, store, and customer rankings must be based on actual query outputs.
-- Return analysis depends on the completeness and accuracy of return records.
+- Store and customer rankings reflect the supplied query results and should not automatically be interpreted as evidence of the causes of performance differences.
+- The customer findings describe the supplied top-ten revenue results, not the full customer population.
+- Product-level conclusions should be based on the complete, validated product query output.
+- Return analysis depends on the completeness and accuracy of the recorded return data.
+- Return counts may represent return records rather than distinct orders. A return rate requires a clearly defined numerator and denominator.
+- Recorded refund amounts have not been reconciled against sales revenue and calculated profit in this analysis.
 - Joining order-level totals to multiple order-detail rows can inflate results unless the data is aggregated at the appropriate level.
-- Findings depend on the accuracy and business meaning of the source fields.
-- The available validation confirms order ID completeness and uniqueness, but does not independently validate every field or relationship in the database.
+- Matching aggregate totals does not prove that every individual record is correct.
+- Validation of order ID completeness and uniqueness does not independently validate every field, foreign-key relationship, or business rule.
 
 ## 9. Conclusion
 
-SQL analysis was used to evaluate Lotus Retail's sales performance across 2022–2024 through revenue, costs, calculated profit, order volume, average order value, and annual growth.
+This project used SQL to analyse Lotus Retail's sales performance across 2022–2024, extending the analysis to store performance, customer contributions, and returns and refunds.
 
-The initial results show that the business generated EGP 45.35 million in revenue and EGP 9.70 million in calculated profit before returns. Revenue recovered in 2024 after declining in 2023, while order volume increased throughout the period.
+The results show that revenue recovered in 2024 following a decline in 2023, while order volume increased throughout the period. Store and customer analysis revealed differences in sales contributions, and the returns analysis highlighted duplicate orders and product-related issues as areas for further investigation.
 
-These findings provide a foundation for further analysis of products, stores, customers, and returns. The validated outputs from this stage can inform Power BI dashboards and support evidence-based business recommendations.
+The analysis provides a foundation for interactive Power BI dashboards and evidence-based business recommendations. Further product-level analysis and reconciliation of refunds with sales performance would strengthen the overall assessment of retail profitability.
 
 ## 10. Related Project Stages
 

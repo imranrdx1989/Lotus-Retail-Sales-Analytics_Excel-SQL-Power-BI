@@ -272,8 +272,6 @@ All monetary values below are expressed in Egyptian Pounds (EGP).
 
 Overall, Lotus Cairo Festival City was the strongest store by revenue, calculated profit, and order volume in the supplied results. Additional comparisons by store type, size, region, and profit margin could help explain differences in performance.
 
-*Note: Calculated profit is revenue minus cost and is measured before returns and refunds. These results describe observed performance and do not establish that store type, size, or location caused the differences.*
-
 ### 5.6 Product Performance
 
 **Business Question:** Which products contributed most to revenue, units sold, and calculated profit?
@@ -310,21 +308,20 @@ The following products ranked among the highest-revenue products in the supplied
 | LG 50 OLED TV 4K | LG | 20 | 296,535.00 | 254,000.00 | 42,535.00 |
 | Apple Watch Series 9 | Apple | 24 | 295,040.00 | 247,200.00 | 47,840.00 |
 
-Business Insight
+**Business Insight**
 
-Highest revenue: HP Laptop 15 generated EGP 393,360.00 from 32 units sold, leading the products shown by revenue.
+**Highest revenue:** HP Laptop 15 generated EGP 393,360.00 from 32 units sold, leading the products shown by revenue.
 
-Highest calculated profit among the products shown: Dell Inspiron 15 3000 generated EGP 57,805.00 in calculated profit, exceeding the HP laptop despite generating less revenue.
+**Highest calculated profit among the products shown:** Dell Inspiron 15 3000 generated EGP 57,805.00 in calculated profit, exceeding the HP laptop despite generating less revenue.
 
-Electronics contribution: The leading products shown include laptops, a tablet, a television, and a smartwatch. This indicates that electronics products are important contributors among the highest-revenue items in these results.
+**Electronics contribution:** The leading products shown include laptops, a tablet, a television, and a smartwatch. This indicates that electronics products are important contributors among the highest-revenue items in these results.
 
-Revenue versus profitability: The product with the highest revenue does not necessarily generate the highest calculated profit. Both metrics should be considered when evaluating product performance.
+**Revenue versus profitability:** The product with the highest revenue does not necessarily generate the highest calculated profit. Both metrics should be considered when evaluating product performance.
 
-Product and inventory management: Category, subcategory, brand, stock quantity, and active status can support further analysis of product assortment and inventory decisions.
+**Product and inventory management:** Category, subcategory, brand, stock quantity, and active status can support further analysis of product assortment and inventory decisions.
 
 Overall, the results highlight strong revenue from electronics products and demonstrate why calculated profit should be considered alongside sales revenue when prioritising products.
 
-Note: Calculated profit is line revenue minus line cost, before returns and refunds. Stock quantity and active status represent the recorded product attributes and should not be interpreted as historical inventory at the time of sale. Confirm the full result set when publishing rankings to ensure the listed products are the actual top five by revenue.
 
 ### 5.7 Customer Analysis
 

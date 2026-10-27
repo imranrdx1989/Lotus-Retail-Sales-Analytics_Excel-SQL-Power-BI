@@ -302,83 +302,29 @@ ORDER BY total_revenue DESC;
 
 The following products ranked among the highest-revenue products in the supplied query results. All monetary values are expressed in Egyptian Pounds (EGP).
 
-Product
+| Product | Brand | Units Sold | Revenue (EGP) | Cost (EGP) | Calculated Profit (EGP) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| HP Laptop 15 | HP | 32 | 393,360.00 | 336,000.00 | 57,360.00 |
+| Apple iPad 10th Gen | Apple | 24 | 324,135.00 | 283,200.00 | 40,935.00 |
+| Dell Inspiron 15 3000 | Dell | 22 | 319,605.00 | 261,800.00 | 57,805.00 |
+| LG 50 OLED TV 4K | LG | 20 | 296,535.00 | 254,000.00 | 42,535.00 |
+| Apple Watch Series 9 | Apple | 24 | 295,040.00 | 247,200.00 | 47,840.00 |
 
-Brand
+Business Insight
 
-Units Sold
+Highest revenue: HP Laptop 15 generated EGP 393,360.00 from 32 units sold, leading the products shown by revenue.
 
-Revenue (EGP)
+Highest calculated profit among the products shown: Dell Inspiron 15 3000 generated EGP 57,805.00 in calculated profit, exceeding the HP laptop despite generating less revenue.
 
-Cost (EGP)
+Electronics contribution: The leading products shown include laptops, a tablet, a television, and a smartwatch. This indicates that electronics products are important contributors among the highest-revenue items in these results.
 
-Calculated Profit (EGP)
+Revenue versus profitability: The product with the highest revenue does not necessarily generate the highest calculated profit. Both metrics should be considered when evaluating product performance.
 
-HP Laptop 15
+Product and inventory management: Category, subcategory, brand, stock quantity, and active status can support further analysis of product assortment and inventory decisions.
 
-HP
+Overall, the results highlight strong revenue from electronics products and demonstrate why calculated profit should be considered alongside sales revenue when prioritising products.
 
-32
-
-393,360.00
-
-336,000.00
-
-57,360.00
-
-Apple iPad 10th Gen
-
-Apple
-
-24
-
-324,135.00
-
-283,200.00
-
-40,935.00
-
-Dell Inspiron 15 3000
-
-Dell
-
-22
-
-319,605.00
-
-261,800.00
-
-57,805.00
-
-LG 50 OLED TV 4K
-
-LG
-
-20
-
-296,535.00
-
-254,000.00
-
-42,535.00
-
-Apple Watch Series 9
-
-Apple
-
-24
-
-295,040.00
-
-247,200.00
-
-47,840.00
-
-**Business Insight**
-
-Comparing units sold, revenue, and calculated profit can help identify popular products and products that contribute most to financial performance. Products with high sales but comparatively low calculated profit may warrant further review of discounts, pricing, or costs.
-
-*Check that `product_name`, `line_total_revenue`, and `line_total_cost` match the actual column names in your database.*
+Note: Calculated profit is line revenue minus line cost, before returns and refunds. Stock quantity and active status represent the recorded product attributes and should not be interpreted as historical inventory at the time of sale. Confirm the full result set when publishing rankings to ensure the listed products are the actual top five by revenue.
 
 ### 5.7 Customer Analysis
 

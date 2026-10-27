@@ -6,8 +6,7 @@ This stage of the Lotus Retail Analytics project focuses on analyzing retail sal
 
 Following data cleaning and validation in Excel Power Query and database implementation in MySQL, SQL was used to calculate key performance indicators (KPIs), investigate sales trends, and prepare business insights for Power BI reporting.
 
-The dataset covers retail transactions from 2022 to 2024.
-All monetary values are expressed in **Egyptian Pounds (EGP)**.
+The dataset covers retail transactions from 2022 to 2024. All monetary values are expressed in **Egyptian Pounds (EGP)**.
 
 **Database:** `lotus_retail`
 
@@ -41,6 +40,8 @@ The analysis aims to answer the following business questions:
 | `dim_products` | Product attributes |
 | `dim_stores` | Store attributes |
 
+**Currency:** Egyptian Pounds (EGP).
+
 ## 5. SQL Analysis
 
 ### 5.1 Overall Sales Performance
@@ -70,20 +71,22 @@ FROM fact_orders_combined;
 | KPI | Result |
 |---|---:|
 | Total Orders | 12,000 |
-| Total Revenue | 45,351,907.00 |
-| Total Cost | 35,648,150.00 |
-| Calculated Profit Before Returns | 9,703,757.00 |
+| Total Revenue | EGP 45,351,907.00 |
+| Total Cost | EGP 35,648,150.00 |
+| Calculated Profit Before Returns | EGP 9,703,757.00 |
 | Profit Margin Before Returns | 21.40% |
 
 **Business Insight**
 
-The business generated 45.35 million in revenue and 9.70 million in calculated profit before returns over the three-year period. The calculated profit margin before returns was 21.40%.
+The business generated approximately **EGP 45.35 million in revenue** and **EGP 9.70 million in calculated profit before returns** over the three-year period. The calculated profit margin before returns was 21.40%.
 
-*Note: The dataset currency has not been confirmed. Profit is calculated as revenue minus cost, based on the available fields.*
+These results provide a high-level view of sales performance and profitability before accounting for returns and refunds.
+
+*Note: Calculated profit is defined here as total revenue minus total cost. It should not be interpreted as net profit because other operating expenses and adjustments may not be included in the dataset.*
 
 ### 5.2 Annual Sales Performance
 
-**Business Question:** How did revenue, order volume, and calculated profit change each year?
+**Business Question:** How did revenue, order volume, calculated profit, and profit margin change each year?
 
 **SQL Query**
 
@@ -107,21 +110,22 @@ ORDER BY sales_year;
 
 **Results**
 
-| Year | Orders | Revenue |
-|---|---:|---:|
-| 2022 | 3,955 | 15,254,032.00 |
-| 2023 | 3,987 | 14,516,634.00 |
-| 2024 | 4,058 | 15,581,241.00 |
-| **Total** | **12,000** | **45,351,907.00** |
+| Year | Orders | Revenue (EGP) | Cost (EGP) | Calculated Profit (EGP) | Profit Margin |
+|---|---:|---:|---:|---:|---:|
+| 2022 | 3,955 | 15,254,032.00 | 12,058,200.00 | 3,195,832.00 | 20.95% |
+| 2023 | 3,987 | 14,516,634.00 | 11,328,180.00 | 3,188,454.00 | 21.96% |
+| 2024 | 4,058 | 15,581,241.00 | 12,261,770.00 | 3,319,471.00 | 21.30% |
+| **Total** | **12,000** | **45,351,907.00** | **35,648,150.00** | **9,703,757.00** | **21.40%** |
 
 **Business Insight**
 
-- 2024 recorded the highest annual revenue.
-- Order volume increased in each year, from 3,955 in 2022 to 4,058 in 2024.
-- Revenue declined in 2023 before recovering in 2024.
-- Further analysis of average order value, product mix, and store performance could help explain the changes in revenue.
+- **2024 recorded the highest annual revenue**, reaching EGP 15,581,241.00.
+- Order volume increased each year, from 3,955 orders in 2022 to 4,058 in 2024.
+- Revenue declined by 4.83% in 2023 before recovering by 7.33% in 2024.
+- Calculated profit was highest in 2024 at EGP 3,319,471.00.
+- The highest annual profit margin was recorded in 2023 at 21.96%, despite that year's lower revenue.
 
-Annual calculated profit and margin can also be compared using the query output.
+The results show that revenue, calculated profit, and profit margin did not move identically. Reviewing product mix, discounting, costs, and store performance could help explain these differences.
 
 ### 5.3 Average Order Value (AOV)
 
@@ -143,11 +147,11 @@ FROM fact_orders_combined;
 
 | KPI | Result |
 |---|---:|
-| Average Order Value | 3,779.33 |
+| Average Order Value | EGP 3,779.33 |
 
 **Business Insight**
 
-The average order generated 3,779.33 in revenue. Comparing AOV across years, stores, and customer segments could help identify opportunities to increase the value of customer purchases.
+The average order generated **EGP 3,779.33 in revenue**. Comparing average order value across years, stores, and customer segments could help identify opportunities to increase the value of customer purchases.
 
 ### 5.4 Year-over-Year Revenue Growth
 
@@ -187,7 +191,7 @@ ORDER BY sales_year;
 
 **Results**
 
-| Year | Revenue | Revenue Growth |
+| Year | Revenue (EGP) | Revenue Growth |
 |---|---:|---:|
 | 2022 | 15,254,032.00 | N/A |
 | 2023 | 14,516,634.00 | -4.83% |
@@ -195,7 +199,9 @@ ORDER BY sales_year;
 
 **Business Insight**
 
-Revenue declined by approximately 4.83% in 2023 before increasing by approximately 7.33% in 2024. Investigating product, store, and customer performance could help explain the change in sales.
+Revenue declined by approximately 4.83% in 2023 before increasing by approximately 7.33% in 2024. The 2024 recovery suggests an improvement in sales compared with the previous year.
+
+Investigating product, store, customer, and order-value trends could help identify the factors behind these changes.
 
 ### 5.5 Store Performance
 
@@ -225,11 +231,13 @@ ORDER BY total_revenue DESC;
 
 **Results**
 
-Add the leading stores and their actual revenue, calculated profit, and order counts after executing the query.
+Add the leading stores and their actual revenue, calculated profit, and order counts after executing the query. Report monetary values in EGP.
 
 **Business Insight**
 
 Comparing revenue, calculated profit, and order volume helps distinguish stores with high sales from those generating stronger financial returns. Revenue alone does not determine which store performs best overall.
+
+Store-level comparisons can also help identify locations that may benefit from operational improvements or further investigation into pricing, costs, and customer demand.
 
 ### 5.6 Product Performance
 
@@ -257,11 +265,11 @@ ORDER BY total_revenue DESC;
 
 **Results**
 
-Add the top-performing products and their actual metrics after executing the query.
+Add the top-performing products and their actual metrics after executing the query. Report revenue, cost, and calculated profit in EGP.
 
 **Business Insight**
 
-Comparing units sold, revenue, and calculated profit can help identify popular products and products that contribute most to financial performance. Products with high sales but comparatively low profit may warrant further review of discounts, pricing, or costs.
+Comparing units sold, revenue, and calculated profit can help identify popular products and products that contribute most to financial performance. Products with high sales but comparatively low calculated profit may warrant further review of discounts, pricing, or costs.
 
 *Check that `product_name`, `line_total_revenue`, and `line_total_cost` match the actual column names in your database.*
 
@@ -291,11 +299,13 @@ LIMIT 10;
 
 **Results**
 
-Add the top 10 customers and their actual metrics after executing the query.
+Add the top 10 customers and their actual metrics after executing the query. Report revenue and average order value in EGP.
 
 **Business Insight**
 
 Customer-level revenue and order frequency can help identify high-value customers and potential opportunities for retention and loyalty initiatives. Revenue ranking does not necessarily indicate customer profitability.
+
+Further segmentation by purchase frequency and average order value could help reveal different customer purchasing patterns.
 
 ### 5.8 Returns and Refund Analysis
 
@@ -313,7 +323,7 @@ FROM fact_returns;
 
 **Results**
 
-Add the actual return count, unique return count, and refund amount from MySQL Workbench.
+Add the actual return count, unique return count, and refund amount from MySQL Workbench. Report the total refund amount in EGP.
 
 **Business Insight**
 
@@ -322,6 +332,8 @@ The total refund amount indicates the value of recorded refunds. Return counts a
 #### Return Reasons
 
 **Business Question:** Which return reasons were recorded most frequently?
+
+**SQL Query**
 
 ```sql
 SELECT
@@ -333,9 +345,15 @@ GROUP BY return_reason
 ORDER BY return_count DESC;
 ```
 
+**Results**
+
+Add the actual return counts and refund amounts by reason after executing the query. Refund amounts are expressed in EGP.
+
 #### Refund Methods
 
 **Business Question:** Which refund methods were used most frequently, and which accounted for the highest refund amounts?
+
+**SQL Query**
 
 ```sql
 SELECT
@@ -346,6 +364,10 @@ FROM fact_returns
 GROUP BY refund_method
 ORDER BY total_refund_amount DESC;
 ```
+
+**Results**
+
+Add the actual return counts and refund amounts by method after executing the query. Refund amounts are expressed in EGP.
 
 **Business Insight**
 
@@ -383,14 +405,17 @@ However, this check does not establish that all other columns are complete or th
 
 Based on the verified overall and annual results:
 
-- **Total revenue:** 45,351,907.00 across 2022–2024.
+- **Total revenue:** EGP 45,351,907.00 across 2022–2024.
 - **Total orders:** 12,000.
-- **Calculated profit before returns:** 9,703,757.00.
+- **Total cost:** EGP 35,648,150.00.
+- **Calculated profit before returns:** EGP 9,703,757.00.
 - **Profit margin before returns:** 21.40%.
-- **Average order value:** 3,779.33.
-- **Highest-revenue year:** 2024, with revenue of 15,581,241.00.
+- **Average order value:** EGP 3,779.33.
+- **Highest-revenue year:** 2024, with revenue of EGP 15,581,241.00.
 - **Revenue trend:** Revenue declined in 2023 and recovered in 2024.
 - **Order trend:** Order volume increased in each of the three years.
+- **Highest annual calculated profit:** 2024, at EGP 3,319,471.00.
+- **Highest annual profit margin:** 2023, at 21.96%.
 
 These results provide an initial view of retail performance. Product, store, customer, and returns findings should be added after their respective queries have been executed and validated.
 
@@ -404,25 +429,28 @@ Based on the initial findings, the following areas warrant further investigation
 4. **Review product performance:** Compare product sales, units sold, discounts, and calculated profit.
 5. **Understand returns:** Examine return reasons and refund amounts to identify potential improvements in product quality and customer experience.
 6. **Maintain data quality:** Continue checking missing identifiers, duplicate records, date formats, and table relationships.
+7. **Use consistent currency reporting:** Display monetary KPIs in EGP throughout SQL outputs and Power BI dashboards to maintain consistency.
 
 These are preliminary recommendations and should be refined using the detailed analysis results.
 
 ## 8. Limitations
 
-- The dataset currency has not been confirmed.
+- All monetary values are expressed in Egyptian Pounds (EGP).
 - Calculated profit is based on revenue minus cost and is measured before returns and refunds.
+- Calculated profit should not be interpreted as net profit because the dataset may not include all operating expenses or financial adjustments.
 - Product, store, and customer rankings must be based on actual query outputs.
 - Return analysis depends on the completeness and accuracy of return records.
 - Joining order-level totals to multiple order-detail rows can inflate results unless the data is aggregated at the appropriate level.
 - Findings depend on the accuracy and business meaning of the source fields.
+- The available validation confirms order ID completeness and uniqueness, but does not independently validate every field or relationship in the database.
 
 ## 9. Conclusion
 
 SQL analysis was used to evaluate Lotus Retail's sales performance across 2022–2024 through revenue, costs, calculated profit, order volume, average order value, and annual growth.
 
-The initial results show that revenue recovered in 2024 after declining in 2023, while order volume increased throughout the period. These findings provide a foundation for further analysis of products, stores, customers, and returns.
+The initial results show that the business generated EGP 45.35 million in revenue and EGP 9.70 million in calculated profit before returns. Revenue recovered in 2024 after declining in 2023, while order volume increased throughout the period.
 
-The validated outputs from this stage can inform Power BI dashboards and support evidence-based business recommendations.
+These findings provide a foundation for further analysis of products, stores, customers, and returns. The validated outputs from this stage can inform Power BI dashboards and support evidence-based business recommendations.
 
 ## 10. Related Project Stages
 

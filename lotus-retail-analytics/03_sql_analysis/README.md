@@ -257,10 +257,10 @@ All monetary values below are expressed in Egyptian Pounds (EGP).
 **Lowest 3 Stores by Revenue**
 
 | Store | Store Type | Revenue (EGP) | Calculated Profit (EGP) | Orders |
-|---|---|---:|---:|---:|
-| Lotus Sharm Plaza | Standard | 1,320,730.00 | 272,030.00 | 335 |
-| Lotus Aswan Plaza | Small | 1,773,858.00 | 382,978.00 | 461 |
+| --- | --- | ---: | ---: | ---: |
 | Lotus Luxor Mall | Small | 1,055,343.00 | 241,903.00 | 334 |
+| Lotus Sharm Plaza | Standard | 1,320,730.00 | 272,030.00 | 335 |
+| Lotus Ismailia Festival | Small | 1,576,398.00 | 316,858.00 | 429 |
 
 **Business Insight**
 
@@ -325,37 +325,51 @@ Overall, the results highlight strong revenue from electronics products and demo
 
 ### 5.7 Customer Analysis
 
-**Business Question:** Which customers generated the highest order revenue, and how frequently did they purchase?
+**Business Question:** Which customers generate the highest revenue, and how do their order frequency and average order value compare?
 
 **SQL Query**
 
 ```sql
 SELECT
-    c.customer_id,
-    SUM(o.total_revenue) AS total_revenue,
-    COUNT(DISTINCT o.order_id) AS total_orders,
+    customer_id,
+    SUM(total_revenue) AS total_revenue,
+    COUNT(DISTINCT order_id) AS total_orders,
     ROUND(
-        SUM(o.total_revenue)
-        / NULLIF(COUNT(DISTINCT o.order_id), 0),
+        SUM(total_revenue) / NULLIF(COUNT(DISTINCT order_id), 0),
         2
     ) AS average_order_value
-FROM fact_orders_combined o
-JOIN dim_customers c
-    ON o.customer_id = c.customer_id
-GROUP BY c.customer_id
+FROM fact_orders_combined
+GROUP BY customer_id
 ORDER BY total_revenue DESC
 LIMIT 10;
 ```
 
 **Results**
 
-Add the top 10 customers and their actual metrics after executing the query. Report revenue and average order value in EGP.
+#### Top 10 Customers by Revenue
+
+| Customer ID | Total Revenue (EGP) | Total Orders | Average Order Value (EGP) |
+| --- | ---: | ---: | ---: |
+| CUS00787 | 123,695.00 | 4 | 30,923.75 |
+| CUS00147 | 118,990.00 | 7 | 16,998.57 |
+| CUS01990 | 117,709.00 | 4 | 29,427.25 |
+| CUS01473 | 116,614.00 | 7 | 16,659.14 |
+| CUS02224 | 114,365.00 | 8 | 14,295.63 |
+| CUS00145 | 112,102.00 | 8 | 14,012.75 |
+| CUS02600 | 110,790.00 | 3 | 36,930.00 |
+| CUS02621 | 110,526.00 | 7 | 15,789.43 |
+| CUS00509 | 109,458.00 | 7 | 15,636.86 |
+| CUS00240 | 109,322.00 | 11 | 9,938.36 |
 
 **Business Insight**
 
-Customer-level revenue and order frequency can help identify high-value customers and potential opportunities for retention and loyalty initiatives. Revenue ranking does not necessarily indicate customer profitability.
+**Highest revenue:** Customer CUS00787 generated the highest revenue in this result set, at EGP 123,695.00 across 4 orders. 
 
-Further segmentation by purchase frequency and average order value could help reveal different customer purchasing patterns.
+**Highest average order value:** Customer CUS02600 had the highest average order value, at EGP 36,930.00 across 3 orders.
+
+**Most frequent customer:** Customer CUS00240 placed 11 orders, the highest order count in this table, with an average order value of EGP 9,938.36.
+
+**Customer behavior:** High revenue can come from either frequent purchases or higher-value orders. Customer engagement and retention strategies could be tailored to these different patterns.
 
 ### 5.8 Returns and Refund Analysis
 
@@ -373,11 +387,19 @@ FROM fact_returns;
 
 **Results**
 
-Add the actual return count, unique return count, and refund amount from MySQL Workbench. Report the total refund amount in EGP.
+#### Returns and Refund Summary
+
+| Return Records | Unique Returns | Total Refund Amount (EGP) |
+| ---: | ---: | ---: |
+| 1,056 | 1,056 | 4,013,190.00 |
 
 **Business Insight**
 
-The total refund amount indicates the value of recorded refunds. Return counts and refund amounts should be examined together to understand the scale and financial impact of returns.
+**Return volume:** The dataset contains 1,056 return records and 1,056 unique returns, indicating no duplicate return records based on the query's uniqueness check.
+
+**Refund value:** The total recorded refund amount is EGP 4,013,190.00.
+
+**Business impact:** Returns and refunds may reduce net sales and profitability. Analysing return reasons, products, stores, and refund methods could help identify opportunities to reduce returns.
 
 #### Return Reasons
 
@@ -397,7 +419,24 @@ ORDER BY return_count DESC;
 
 **Results**
 
-Add the actual return counts and refund amounts by reason after executing the query. Refund amounts are expressed in EGP.
+#### Return Reasons Breakdown
+
+| Return Reason | Return Count | Total Refund Amount (EGP) |
+| --- | ---: | ---: |
+| Duplicate Order | 197 | 857,443.00 |
+| Defective Product | 181 | 518,505.00 |
+| Wrong Item Delivered | 175 | 627,019.00 |
+| Size Issue | 173 | 617,990.00 |
+| Changed Mind | 172 | 739,383.00 |
+| Quality Issue | 158 | 652,850.00 |
+| **Total** | **1,056** | **4,013,190.00** |
+
+**Business Insight**
+- Most frequent return reason: Duplicate Order, with 197 returns and EGP 857,443.00 in refunds.
+- Product-related issues: Defective Product and Quality Issue account for 339 returns combined, suggesting an opportunity to investigate product quality and supplier standards.
+- Order fulfilment: Wrong Item Delivered accounts for 175 returns, highlighting a potential need to review picking, packing, and dispatch accuracy.
+- Changed Mind: This reason accounts for 172 returns and EGP 739,383.00 in refunds.
+- Refund impact: Duplicate Order has the highest total refund amount, while Defective Product has the lowest total refund amount among the listed reasons.
 
 #### Refund Methods
 
@@ -417,12 +456,25 @@ ORDER BY total_refund_amount DESC;
 
 **Results**
 
-Add the actual return counts and refund amounts by method after executing the query. Refund amounts are expressed in EGP.
+#### Refund Method Breakdown
+
+| Refund Method | Return Count | Total Refund Amount (EGP) |
+| --- | ---: | ---: |
+| Credit Card | 181 | 816,640.00 |
+| Cash | 180 | 674,267.00 |
+| InstaPay | 164 | 673,245.00 |
+| Vodafone Cash | 181 | 667,547.00 |
+| Fawry | 186 | 609,166.00 |
+| Debit Card | 164 | 572,325.00 |
+| **Total** | **1,056** | **4,013,190.00** |
 
 **Business Insight**
-
-Return reasons may reveal opportunities to improve product quality, descriptions, fulfillment, or customer experience. Refund-method counts and refund amounts measure different things and should be interpreted separately.
-
+- Highest refund amount: Credit Card refunds totalled EGP 816,640.00 across 181 returns.
+- Most returns by method: Fawry recorded 186 returns, the highest count among the listed methods.
+- Lowest refund amount: Debit Card refunds totalled EGP 572,325.00 across 164 returns.
+- Digital payment methods: InstaPay and Vodafone Cash together account for 345 returns and EGP 1,340,792.00 in refunds.
+- Operational implication: Monitoring refund volumes and amounts by payment method can help the business review refund processing and customer service performance.
+  
 ### 5.9 Data Validation
 
 **Business Question:** Are order IDs populated and unique in the combined orders table?
